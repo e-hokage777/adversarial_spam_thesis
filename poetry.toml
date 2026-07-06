@@ -1,0 +1,4 @@
+# Keep the virtualenv inside the project (./.venv), matching the previous
+# `python -m venv .venv` convention and the existing .gitignore entry.
+[virtualenvs]
+in-project = true

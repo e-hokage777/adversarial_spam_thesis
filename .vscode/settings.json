@@ -1,0 +1,6 @@
+{
+    // Use the Poetry-managed in-project venv (Python 3.10) instead of the
+    // globally selected pyenv 3.12 interpreter, which the project's
+    // torch/textattack pins do not support.
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python"
+}

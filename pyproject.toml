@@ -1,0 +1,55 @@
+# ---------------------------------------------------------------------------
+# Software environment for:
+#   "Evaluating the Robustness of Hybrid Email Spam Filters Against
+#    Payload-Preserving Adversarial Text Attacks"
+#
+# Versions pinned to match Section 3.1.2 of the thesis. Tested on
+# Python 3.10 / Ubuntu 22.04.
+#
+# Managed with Poetry:  poetry install && poetry run python run_experiment.py
+# ---------------------------------------------------------------------------
+
+[project]
+name = "adversarial-spam-thesis"
+version = "1.0.0"
+description = "Three-phase pipeline: hybrid NB+DistilBERT spam ensemble, payload-preserving adversarial attacks, and defenses (adversarial training + Unicode normalisation)."
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    # --- Baseline construction layer (Phase 1) ---
+    "scikit-learn==1.3.2",
+    "transformers==4.35.2",
+    "torch==2.1.2",
+    "datasets==2.14.7",
+
+    # --- Adversarial attack layer (Phase 2) ---
+    # Thesis §3.1.2 pins textattack 0.3.4, but that release requires
+    # tqdm<4.50 while datasets 2.14.7 requires tqdm>=4.62.1 — the pinned set
+    # is unsatisfiable. 0.3.9 is the closest release compatible with the rest
+    # of the stack (datasets>=2.4, transformers>=4.30, unbounded tqdm).
+    "textattack==0.3.9",
+    "sentence-transformers==2.2.2",
+    # Not in the thesis table, but required: sentence-transformers 2.2.2
+    # imports huggingface_hub.cached_download, removed in hub 0.20, and newer
+    # accelerate releases need hub>=0.23 symbols. Pin both to versions
+    # contemporary with transformers 4.35.2 / torch 2.1.2 (late 2023).
+    "huggingface-hub==0.19.4",
+    "accelerate==0.25.0",
+
+    # --- Preprocessing / data-quality layer (Section 3.2) ---
+    "chardet==5.2.0",          # Stage 1: encoding detection
+    "datasketch==1.6.4",       # Stage 6: MinHash LSH near-duplicate detection
+    "beautifulsoup4==4.12.2",  # Stage 3: robust HTML fallback (stdlib html.parser is primary)
+
+    # --- Scientific / statistical stack ---
+    "numpy==1.26.2",
+    "pandas==2.1.4",
+    "scipy==1.11.4",           # McNemar, Wilson, bootstrap helpers
+    "statsmodels==0.14.1",     # McNemar exact test
+    "matplotlib==3.8.2",       # Pareto surface & training-curve figures
+    "tqdm==4.66.1",
+]
+
+[tool.poetry]
+# Research pipeline, not a distributable library: no build/packaging step.
+package-mode = false

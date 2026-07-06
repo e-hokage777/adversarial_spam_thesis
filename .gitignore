@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+data/processed/
+data/raw/*.csv
+data/raw/enron*/
+artifacts/phase*/
+results/*.json
+results/*.png
+results/*.log
+!**/.gitkeep
